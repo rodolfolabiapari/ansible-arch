@@ -1,0 +1,9 @@
+---
+- name: Instalar ferramentas IaC via yay
+  kewlfft.aur.aur:
+    use: yay
+    name:
+      - tfenv
+      - terragrunt
+    state: present
+  become: false

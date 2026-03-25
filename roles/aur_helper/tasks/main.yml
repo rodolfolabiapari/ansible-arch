@@ -1,0 +1,34 @@
+---
+- name: Instalar dependências básicas (pacman)
+  become: true
+  community.general.pacman:
+    name:
+      - base-devel
+      - git
+    state: present
+
+- name: Verificar se o yay já está instalado
+  stat:
+    path: /usr/bin/yay
+  register: yay_check
+
+- name: Instalar o yay do AUR
+  block:
+    - name: Criar diretório temporário para compilação
+      tempfile:
+        state: directory
+        suffix: build
+      register: build_dir
+
+    - name: Clonar repositório do yay
+      git:
+        repo: 'https://aur.archlinux.org/yay.git'
+        dest: "{{ build_dir.path }}"
+
+    - name: Compilar e instalar o yay
+      command:
+        chdir: "{{ build_dir.path }}"
+        cmd: makepkg -si --noconfirm
+      # O comando acima assume que seu usuário tem permissão de sudo sem senha 
+      # ou que você tratará a elevação de privilégio.
+  when: not yay_check.stat.exists

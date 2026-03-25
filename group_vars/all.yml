@@ -1,0 +1,12 @@
+---
+system_packages:
+  - ansible
+  - curl
+  - fastfetch
+  - htop
+  - rsync
+  - task
+  - tree
+  - unzip
+  - vim
+  - wget
