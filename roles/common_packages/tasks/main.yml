@@ -1,7 +1,0 @@
----
-- name: Atualizar a base de dados do pacman e instalar pacotes do sistema
-  become: true
-  community.general.pacman:
-    name: "{{ system_packages }}"
-    state: present
-    update_cache: yes  # Equivale ao 'pacman -Sy' antes de instalar

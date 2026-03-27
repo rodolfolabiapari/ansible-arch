@@ -1,0 +1,35 @@
+---
+# User
+user: "{{ ansible_facts['env']['USER'] }}"
+home: "{{ ansible_facts['env']['HOME'] }}"
+
+system_packages:
+  - ansible
+  - aws-cli-v2
+  - aws-vault
+  - bat
+  - chezmoi
+  - curl
+  - ecryptfs-utils
+  - fastfetch
+  - htop
+  - lvm2
+  - nethack
+  - pass
+  - python-numpy
+  - python-pip
+  - rsync
+  - task
+  - tree
+  - unzip
+  - vim
+  - wget
+
+aur_packages:
+  - cointop
+  - google-cloud-cli
+  - google-cloud-cli-component-gke-gcloud-auth-plugin
+  - kubecolor
+  - terragrunt
+  - tfenv
+  - viddy

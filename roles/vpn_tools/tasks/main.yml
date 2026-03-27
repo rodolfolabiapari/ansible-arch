@@ -1,8 +1,0 @@
----
-- name: Instalar ferramentas de VPN via yay
-  kewlfft.aur.aur:
-    use: yay
-    name:
-      - barracudavpn
-    state: present
-  become: false

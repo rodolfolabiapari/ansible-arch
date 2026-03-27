@@ -1,0 +1,28 @@
+---
+- name: Setup Personal Workstation
+  hosts: localhost
+  vars_files:
+    - vars.yml
+
+  tasks:
+    - name: Atualizar a base de dados do pacman
+      pacman:
+        update_cache: yes
+      become: true
+      when: ansible_facts["os_family"] == "Archlinux"
+
+    - name: Instalar pacotes do sistema
+      pacman:
+        name: "{{ system_packages }}"
+        state: present
+      become: true
+      when: ansible_facts["os_family"] == "Archlinux"
+
+    - name: Instalar ferramentas via yay
+      kewlfft.aur.aur:
+        use: yay
+        name: "{{ aur_packages }}"
+        state: present
+      become: yes
+      become_user: "{{ user }}"
+      when: ansible_facts["os_family"] == "Archlinux"

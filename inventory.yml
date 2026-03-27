@@ -1,0 +1,11 @@
+all:
+  hosts:
+    localhost:
+      ansible_connection: local
+      ansible_python_interpreter: "{{ ansible_playbook_python }}"
+  children:
+    arch_machines:
+      hosts:
+        localhost:
+      vars:
+        os_family: arch
