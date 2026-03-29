@@ -1,7 +1,0 @@
----
-- hosts: local
-  roles:
-    - common_packages
-    - aur_helper
-    - iac_tools
-    - vpn_tools

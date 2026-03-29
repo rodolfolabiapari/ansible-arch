@@ -8,21 +8,31 @@ system_packages:
   - aws-cli-v2
   - aws-vault
   - bat
+  - bind # nslookup
   - chezmoi
   - curl
   - ecryptfs-utils
   - fastfetch
   - htop
+  - usbutils
   - lvm2
   - nethack
+  - netstat-nat
   - pass
   - python-numpy
   - python-pip
+  - pwgen
+  #- yazi
+  - jq
+  - xsel #pbcopy='xsel --clipboard --input'
+  - ffmpeg
+  - git-crypt
   - rsync
   - task
   - tree
   - unzip
   - vim
+  - vit
   - wget
 
 aur_packages:
@@ -30,6 +40,7 @@ aur_packages:
   - google-cloud-cli
   - google-cloud-cli-component-gke-gcloud-auth-plugin
   - kubecolor
+  - stern
   - terragrunt
   - tfenv
   - viddy
